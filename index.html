@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Une lettre pour Lacky ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f8ead7, #f3d9ce);
+      color: #5d3948;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* Écrans */
+    .page {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    .page.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Cœurs flottants */
+    #hearts {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -60px;
+      color: rgba(234, 94, 130, 0.7);
+      animation: rise linear forwards;
+      filter: drop-shadow(0 4px 4px rgba(160, 69, 95, 0.15));
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.7);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-115vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Enveloppe */
+    #intro {
+      z-index: 2;
+      flex-direction: column;
+      gap: 28px;
+      text-align: center;
+    }
+
+    .intro-text {
+      font-size: clamp(1.1rem, 4vw, 1.5rem);
+      font-weight: bold;
+      animation: pulseText 1.7s ease-in-out infinite;
+    }
+
+    @keyframes pulseText {
+      50% {
+        transform: scale(1.05);
+        color: #dc517b;
+      }
+    }
+
+    .envelope {
+      position: relative;
+      width: min(310px, 80vw);
+      height: 200px;
+      cursor: pointer;
+      filter: drop-shadow(0 18px 20px rgba(101, 62, 72, 0.2));
+      transition: transform 0.3s ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-8px) scale(1.03);
+    }
+
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border: 3px solid #e9a3b6;
+      border-radius: 8px;
+      background: #fff7f5;
+    }
+
+    .envelope-body::before,
+    .envelope-body::after {
+      content: "";
+      position: absolute;
+      bottom: -78px;
+      width: 230px;
+      height: 230px;
+      background: #ffe2e8;
+      border: 2px solid #e9a3b6;
+      transform: rotate(45deg);
+    }
+
+    .envelope-body::before {
+      left: -117px;
+    }
+
+    .envelope-body::after {
+      right: -117px;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: min(155px, 40vw) solid transparent;
+      border-right: min(155px, 40vw) solid transparent;
+      border-top: 112px solid #f5b9c7;
+      transform-origin: top;
+      transition: transform 0.8s ease;
+    }
+
+    .seal {
+      position: absolute;
+      z-index: 4;
+      top: 82px;
+      left: 50%;
+      display: grid;
+      width: 53px;
+      height: 53px;
+      place-items: center;
+      border-radius: 50%;
+      background: #e95780;
+      color: white;
+      font-size: 25px;
+      transform: translateX(-50%);
+      box-shadow: 0 5px 10px rgba(180, 59, 95, 0.3);
+    }
+
+    .envelope.opening .envelope-flap {
+      z-index: 0;
+      transform: rotateX(180deg);
+    }
+
+    .envelope.opening .seal {
+      animation: disappear 0.4s forwards;
+    }
+
+    @keyframes disappear {
+      to {
+        opacity: 0;
+        transform: translateX(-50%) scale(0);
+      }
+    }
+
+    /* Lettre */
+    #letterPage {
+      z-index: 3;
+    }
+
+    .letter {
+      position: relative;
+      width: min(620px, 94vw);
+      min-height: 410px;
+      padding: clamp(30px, 7vw, 65px) clamp(22px, 6vw, 55px);
+      border: 1px solid #f2becb;
+      border-radius: 15px;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+        repeating-linear-gradient(
+          transparent 0,
+          transparent 30px,
+          #f8dce4 31px
+        );
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(105, 56, 69, 0.2);
+      animation: letterArrival 0.8s ease both;
+    }
+
+    @keyframes letterArrival {
+      from {
+        opacity: 0;
+        transform: translateY(80px) scale(0.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .letter::before {
+      content: "❤";
+      position: absolute;
+      top: 18px;
+      left: 24px;
+      color: #ea6b8e;
+      font-size: 30px;
+      transform: rotate(-12deg);
+    }
+
+    .letter h1 {
+      margin: 25px 0 20px;
+      color: #cf466e;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      line-height: 1.25;
+    }
+
+    .letter-subtitle {
+      margin-bottom: 30px;
+      color: #8b6570;
+      font-size: 1.05rem;
+    }
+
+    .buttons-area {
+      position: relative;
+      display: flex;
+      min-height: 70px;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .choice-button {
+      min-width: 115px;
+      padding: 13px 28px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #yesButton {
+      border: 2px solid #eb6388;
+      background: #eb6388;
+      color: white;
+      box-shadow: 0 8px 17px rgba(227, 73, 115, 0.3);
+    }
+
+    #yesButton:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 23px rgba(227, 73, 115, 0.4);
+    }
+
+    #noButton {
+      z-index: 10;
+      border: 2px solid white;
+      outline: 1px solid #c9aab2;
+      background: white;
+      color: #704d57;
+      box-shadow: 0 7px 15px rgba(94, 61, 71, 0.15);
+      transition: left 0.25s ease, top 0.25s ease, transform 0.2s ease;
+    }
+
+    #noMessage {
+      min-height: 30px;
+      margin-top: 20px;
+      color: #d34770;
+      font-weight: bold;
+      font-size: 1.05rem;
+    }
+
+    /* Écran final */
+    #finalPage {
+      z-index: 20;
+      overflow-y: auto;
+      background: radial-gradient(circle at center, #fff0f4, #f3c8d5);
+    }
+
+    .final-card {
+      z-index: 2;
+      width: min(700px, 94vw);
+      margin: auto;
+      padding: clamp(28px, 6vw, 55px);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.78);
+      text-align: center;
+      box-shadow: 0 25px 70px rgba(133, 49, 76, 0.25);
+      backdrop-filter: blur(8px);
+      animation: finalArrival 1s ease both;
+    }
+
+    @keyframes finalArrival {
+      from {
+        opacity: 0;
+        transform: scale(0.6) rotate(-3deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+      }
+    }
+
+    .yes-title {
+      margin-bottom: 20px;
+      color: #e24875;
+      font-size: clamp(2.2rem, 8vw, 4.4rem);
+      text-shadow: 0 3px 0 white;
+    }
+
+    .final-message {
+      margin: 0 auto 30px;
+      max-width: 580px;
+      color: #6a3d4b;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      line-height: 1.45;
+    }
+
+    .photo {
+      display: block;
+      width: min(420px, 100%);
+      max-height: 400px;
+      margin: auto;
+      object-fit: cover;
+      border: 10px solid white;
+      border-radius: 20px;
+      box-shadow: 0 18px 35px rgba(98, 41, 59, 0.25);
+    }
+
+    /* Feux d'artifice */
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: fixed;
+      z-index: 30;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: explode 1.2s ease-out forwards;
+    }
+
+    @keyframes explode {
+      from {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(0);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .letter {
+        min-height: 450px;
+      }
+
+      .buttons-area {
+        gap: 15px;
+      }
+
+      .choice-button {
+        min-width: 100px;
+        padding: 12px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="hearts"></div>
+
+  <!-- Premier écran -->
+  <main id="intro" class="page">
+    <p class="intro-text">J'ai une lettre pour toi... ❤️</p>
+
+    <div
+      id="envelope"
+      class="envelope"
+      role="button"
+      tabindex="0"
+      aria-label="Ouvrir la lettre"
+    >
+      <div class="envelope-body"></div>
+      <div class="envelope-flap"></div>
+      <div class="seal">❤</div>
+    </div>
+
+    <p>Clique sur l'enveloppe</p>
+  </main>
+
+  <!-- Lettre -->
+  <section id="letterPage" class="page hidden">
+    <article class="letter">
+      <p>Ma très chère Lacky,</p>
+
+      <h1>Lacky, veux-tu m'épouser, ma reine ?</h1>
+
+      <p class="letter-subtitle">
+        Réfléchis bien... mais je crois connaître la bonne réponse 💕
+      </p>
+
+      <div class="buttons-area">
+        <button id="yesButton" class="choice-button" type="button">
+          Oui ❤️
+        </button>
+
+        <button id="noButton" class="choice-button" type="button">
+          Non
+        </button>
+      </div>
+
+      <p id="noMessage" aria-live="polite"></p>
+    </article>
+  </section>
+
+  <!-- Dernier écran -->
+  <section id="finalPage" class="page hidden">
+    <div id="fireworks"></div>
+
+    <article class="final-card">
+      <h2 class="yes-title">YES, le premier choix ! 🎉</h2>
+
+      <p class="final-message">
+        Merci, tu fais de moi l'homme le plus heureux du monde.
+        Voyons-nous pour officialiser ❤️
+      </p>
+
+      <!-- Mets la photo dans le même dossier que index.html -->
+      <img
+        class="photo"
+        src="nous.jpg"
+        alt="Une photo de Lacky et moi"
+      >
+    </article>
+  </section>
+
+  <script>
+    const intro = document.getElementById("intro");
+    const envelope = document.getElementById("envelope");
+    const letterPage = document.getElementById("letterPage");
+    const finalPage = document.getElementById("finalPage");
+    const yesButton = document.getElementById("yesButton");
+    const noButton = document.getElementById("noButton");
+    const noMessage = document.getElementById("noMessage");
+    const heartsContainer = document.getElementById("hearts");
+
+    const noMessages = [
+      "Non, désolé... mauvais choix 😌",
+      "Encore non ? 🤨",
+      "Toujours pas !",
+      "Réessaye, tu y es presque 💕",
+      "Tu es vraiment sûre ?",
+      "Le bouton rose est beaucoup plus joli...",
+      "Oups, le bouton s'est encore sauvé !",
+      "Je crois que ton doigt a glissé 😏",
+      "Ce bouton ne veut pas être choisi.",
+      "Allez ma reine, un petit oui ❤️",
+      "Je ne renoncerai pas si facilement !",
+      "Dernière chance... enfin, peut-être 😄"
+    ];
+
+    let noClickCount = 0;
+    let letterIsOpen = false;
+
+    /* Création régulière des cœurs */
+    function createHeart() {
+      const heart = document.createElement("span");
+      heart.className = "floating-heart";
+      heart.textContent = Math.random() > 0.25 ? "♥" : "♡";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = 15 + Math.random() * 28 + "px";
+      heart.style.animationDuration = 5 + Math.random() * 5 + "s";
+      heart.style.animationDelay = Math.random() * 0.8 + "s";
+
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 11000);
+    }
+
+    setInterval(createHeart, 350);
+
+    for (let i = 0; i < 15; i++) {
+      setTimeout(createHeart, i * 120);
+    }
+
+    /* Ouverture de l'enveloppe */
+    function openLetter() {
+      if (letterIsOpen) return;
+
+      letterIsOpen = true;
+      envelope.classList.add("opening");
+
+      setTimeout(() => {
+        intro.classList.add("hidden");
+        letterPage.classList.remove("hidden");
+      }, 750);
+    }
+
+    envelope.addEventListener("click", openLetter);
+
+    envelope.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLetter();
+      }
+    });
+
+    /* Déplace le bouton Non dans une zone accessible de l'écran */
+    function moveNoButton() {
+      const buttonWidth = noButton.offsetWidth;
+      const buttonHeight = noButton.offsetHeight;
+      const margin = 15;
+
+      const maxX = Math.max(
+        margin,
+        window.innerWidth - buttonWidth - margin
+      );
+
+      const maxY = Math.max(
+        margin,
+        window.innerHeight - buttonHeight - margin
+      );
+
+      const randomX = margin + Math.random() * (maxX - margin);
+      const randomY = margin + Math.random() * (maxY - margin);
+
+      noButton.style.position = "fixed";
+      noButton.style.left = randomX + "px";
+      noButton.style.top = randomY + "px";
+    }
+
+    noButton.addEventListener("click", () => {
+      noMessage.textContent =
+        noMessages[noClickCount % noMessages.length];
+
+      noClickCount++;
+      moveNoButton();
+
+      /* Le bouton Oui grandit légèrement à chaque refus */
+      const yesScale = Math.min(1 + noClickCount * 0.06, 1.45);
+      yesButton.style.transform = `scale(${yesScale})`;
+    });
+
+    /* Feux d'artifice */
+    function createFirework(x, y) {
+      const colors = [
+        "#ff477e",
+        "#ffbe0b",
+        "#8338ec",
+        "#3a86ff",
+        "#fb5607",
+        "#ffffff"
+      ];
+
+      for (let i = 0; i < 42; i++) {
+        const particle = document.createElement("span");
+        particle.className = "particle";
+
+        const angle = (Math.PI * 2 * i) / 42;
+        const distance = 70 + Math.random() * 150;
+
+        particle.style.left = x + "px";
+        particle.style.top = y + "px";
+        particle.style.background =
+          colors[Math.floor(Math.random() * colors.length)];
+
+        particle.style.setProperty(
+          "--x",
+          Math.cos(angle) * distance + "px"
+        );
+
+        particle.style.setProperty(
+          "--y",
+          Math.sin(angle) * distance + "px"
+        );
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 1250);
+      }
+    }
+
+    function launchFireworks() {
+      let explosions = 0;
+
+      const fireworksInterval = setInterval(() => {
+        createFirework(
+          60 + Math.random() * (window.innerWidth - 120),
+          60 + Math.random() * (window.innerHeight * 0.65)
+        );
+
+        explosions++;
+
+        if (explosions >= 18) {
+          clearInterval(fireworksInterval);
+        }
+      }, 260);
+    }
+
+    /* Réponse Oui */
+    yesButton.addEventListener("click", () => {
+      noButton.style.display = "none";
+      letterPage.classList.add("hidden");
+
+      setTimeout(() => {
+        finalPage.classList.remove("hidden");
+        launchFireworks();
+      }, 450);
+    });
+  </script>
+</body>
+</html>
